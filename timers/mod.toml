@@ -1,0 +1,31 @@
+name = "Timers"
+version = "2.0.7"
+description = "Recasts, your effects and the ones you put on others and on monsters, in windows that slide in and out (the timers add-ons). Each window has its own Show switch; turning one off removes just that window from the edge."
+permissions = []
+
+[settings.on]
+type = "bool"
+default = false
+label = "Timers"
+help = "Shows spell and ability recasts, your effects and the ones you put on others and on monsters, in a window that slides in and out (/timers)."
+tab = "Timers"
+place = 0
+from = "timers"
+
+[settings.recasts]
+type = "bool"
+default = true
+label = "Show Recasts"
+help = "The Recasts window on the Timers' edge. Off removes it (spell and ability recasts keep counting; only the window goes)."
+
+[settings.buffs]
+type = "bool"
+default = true
+label = "Show Buffs"
+help = "The Buffs window: your own effects. Off removes that window from the edge."
+
+[settings.debuffs]
+type = "bool"
+default = true
+label = "Show Debuffs"
+help = "The Debuffs window: the effects you have put on others and on monsters. Off removes that window from the edge."

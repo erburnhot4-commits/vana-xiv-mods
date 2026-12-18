@@ -1,0 +1,96 @@
+name = "Pad Mode Expanded 2.0"
+version = "2.0.1+icons.4.shadow.3"
+description = "Stock Pad Bars expanded with six assignable controller sets, per-job macros, native HUD bars, the //padbars editor, a controller-friendly macro builder (including your mounts and the other mods' commands), FFXIV-style action icons with a per-slot picture picker that shows the XI icon and the FFXIV art side by side, saved sets / slot generation, and a soft blue or black glow behind the skill names while a bar is held."
+permissions = ["automation", "input.capture"]
+
+[settings.on]
+type = "bool"
+default = false
+label = "Pad Bars"
+help = "With a controller: hold L1/R1 or LT/RT and press the d-pad or a face button to use that set. The paired L1+R1 and LT+RT masks use their chord sets. Activation masks are configurable below; //padbars opens the editor. While on, shoulder and trigger buttons belong to the bars."
+
+[settings.size]
+type = "int"
+default = 46
+min = 30
+max = 72
+step = 2
+label = "Slot Size"
+
+[settings.name_shadow]
+type = "enum"
+default = "blue"
+options = ["Blue shadow", "Black shadow", "Off"]
+values = ["blue", "black", "off"]
+label = "Skill Name Shadow"
+help = "A soft glow pill behind the skill names shown while a bar is held: Blue is an electric-blue neon glow, Black the same shape as a dark halo, Off none. Names keep their thin outline either way."
+
+[settings.offset_y]
+type = "int"
+default = 12
+min = -600
+max = 600
+step = 4
+label = "Vertical Offset"
+help = "Positive values move the bars above the selected bottom anchor; negative values move them toward the screen bottom. Bars stay on-screen."
+
+[settings.bottom_anchor]
+type = "enum"
+default = "chat"
+options = ["Above Chat", "Screen Bottom"]
+values = ["chat", "screen"]
+label = "Bottom Anchor"
+help = "Above Chat follows the chat window when it overlaps the bars. Screen Bottom ignores chat; offset 0 places the bars at the bottom edge."
+
+[settings.l1_mask]
+type = "enum"
+default = "l1"
+options = ["Disabled", "L1", "R1", "L2", "R2", "L1+R1", "L2+R2"]
+values = ["disabled", "l1", "r1", "l2", "r2", "l1r1", "l2r2"]
+label = "L1 Set Activation"
+help = "Choose which held mask activates the L1 set. If multiple sets use one mask, that mask is fail-closed and runs no macro."
+
+[settings.r1_mask]
+type = "enum"
+default = "r1"
+options = ["Disabled", "L1", "R1", "L2", "R2", "L1+R1", "L2+R2"]
+values = ["disabled", "l1", "r1", "l2", "r2", "l1r1", "l2r2"]
+label = "R1 Set Activation"
+help = "Choose which held mask activates the R1 set. If multiple sets use one mask, that mask is fail-closed and runs no macro."
+
+[settings.l2_mask]
+type = "enum"
+default = "l2"
+options = ["Disabled", "L1", "R1", "L2", "R2", "L1+R1", "L2+R2"]
+values = ["disabled", "l1", "r1", "l2", "r2", "l1r1", "l2r2"]
+label = "L2 Set Activation"
+help = "Choose which held mask activates the L2 set (stored in the existing LT table). If multiple sets use one mask, that mask is fail-closed and runs no macro."
+
+[settings.r2_mask]
+type = "enum"
+default = "r2"
+options = ["Disabled", "L1", "R1", "L2", "R2", "L1+R1", "L2+R2"]
+values = ["disabled", "l1", "r1", "l2", "r2", "l1r1", "l2r2"]
+label = "R2 Set Activation"
+help = "Choose which held mask activates the R2 set (stored in the existing RT table). If multiple sets use one mask, that mask is fail-closed and runs no macro."
+
+[settings.l1r1_mask]
+type = "enum"
+default = "l1r1"
+options = ["Disabled", "L1", "R1", "L2", "R2", "L1+R1", "L2+R2"]
+values = ["disabled", "l1", "r1", "l2", "r2", "l1r1", "l2r2"]
+label = "L1+R1 Set Activation"
+help = "Choose which held mask activates the L1+R1 set. If multiple sets use one mask, that mask is fail-closed and runs no macro."
+
+[settings.l2r2_mask]
+type = "enum"
+default = "l2r2"
+options = ["Disabled", "L1", "R1", "L2", "R2", "L1+R1", "L2+R2"]
+values = ["disabled", "l1", "r1", "l2", "r2", "l1r1", "l2r2"]
+label = "L2+R2 Set Activation"
+help = "Choose which held mask activates the L2+R2 set. If multiple sets use one mask, that mask is fail-closed and runs no macro."
+
+[commands.padbars]
+help = "Opens or closes the controller crossbars' setup window, closing the game's settings screen first. //padbars windows lists the open game windows."
+args = ""
+usage = "[windows]"

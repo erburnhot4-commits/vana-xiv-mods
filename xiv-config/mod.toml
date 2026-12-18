@@ -1,0 +1,9 @@
+name = "XIV Gamepad Configuration / Layouts"
+version = "1.0.3"
+description = "Native gamepad categories, owner-local reversible settings/previews, named layouts and confirmed visual density/visibility presets. No loading, permission grants or automation changes."
+authors = ["XIV Style Kit"]
+permissions = []
+
+[commands.xui]
+help = "Open/close native XIV settings and layouts. Draft changes are cancelled on close/expiry; explicit Save/Confirm persists only whitelisted owner settings."
+args = ""

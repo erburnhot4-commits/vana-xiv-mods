@@ -1,0 +1,21 @@
+name = "XIV UI Skin"
+version = "1.1.7"
+description = "FFXIV-style look for every Modern UI window: real FFXIV window-edge and button art, Fan Kit icons, a measured charcoal palette and a light title band. Works on the Modern UI only. //xskin toggles it without unloading."
+authors = ["XIV Style Kit"]
+permissions = ["ui.native"]
+
+[settings.on]
+type = "bool"
+default = true
+label = "XIV UI Skin"
+help = "Gives every window FFXIV's frame, controls and colours. //xskin off hides it for a moment; //xskin on brings it back."
+
+[commands.xskin]
+help = "Turns the XIV window skin on or off without unloading the mod."
+args = "[on|off|reload|status]"
+forms = [
+  { args = "on", help = "Applies the XIV colours and window frames." },
+  { args = "off", help = "Gives the UI's own colours and frames back." },
+  { args = "reload", help = "Reloads an enabled skin; an off skin stays off." },
+  { args = "status", help = "Prints how many colours, frames and sprites applied, and any errors." },
+]

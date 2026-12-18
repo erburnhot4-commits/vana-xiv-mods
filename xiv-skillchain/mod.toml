@@ -1,0 +1,46 @@
+name = "XIV Skillchain / Burst Observer"
+version = "1.1.8"
+description = "Independent observed skillchain results, estimated pairing/MB windows and rule-based weapon-skill candidates. Bundled native helper rules/data; no hotbar dependency."
+authors = ["XIV Style Kit", "Vana Client (native Skillchain Helper rules/observer)"]
+permissions = []
+
+[settings.on]
+type = "bool"
+default = false
+label = "XIV Skillchain / Burst Observer"
+
+[settings.scale]
+type = "int"
+default = 100
+min = 50
+max = 200
+step = 10
+label = "Display Scale"
+
+[settings.offset_x]
+type = "int"
+default = 0
+min = -800
+max = 800
+step = 10
+label = "Horizontal Offset"
+
+[settings.offset_y]
+type = "int"
+default = 230
+min = 0
+max = 1200
+step = 10
+label = "Vertical Offset"
+
+[settings.range]
+type = "int"
+default = 50
+min = 5
+max = 100
+step = 5
+label = "Maximum Target Range"
+
+[commands.xsc]
+help = "Observed skillchain and estimated burst display; native candidates/details or safe samples."
+args = "[on|off|preview|details]"

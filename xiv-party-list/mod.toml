@@ -1,0 +1,92 @@
+name = "XIV Party List"
+version = "1.2.19"
+description = "FFXIV-style party frame drawn from XivUI's row art and the Fan Kit job icons. Buffs and debuffs use bundled XIV status art where one exists, native icons otherwise. The player's own row shows nothing (the buff bar covers it). The member cast bar starts at the MP bar and is ~35% shorter. //xpl toggles it."
+authors = ["XIV Style Kit"]
+permissions = ["ui.native", "actions"]
+
+[settings.on]
+type = "bool"
+default = true
+label = "XIV Party List"
+help = "Draws an FFXIV-style party frame on the left of the screen."
+
+[settings.offset_x]
+type = "int"
+default = 16
+min = 0
+max = 1200
+step = 4
+label = "Left offset"
+help = "Distance from the left edge of the screen."
+
+[settings.offset_y]
+type = "int"
+default = 120
+min = 0
+max = 1200
+step = 4
+label = "Top offset"
+help = "Distance from the top of the screen."
+
+[commands.xpl]
+help = "Turns the XIV party list on or off."
+args = "[on|off|details|preview|status|probe]"
+
+[settings.scale]
+type = "int"
+default = 100
+min = 50
+max = 150
+step = 10
+label = "Party Scale"
+
+[settings.buff_count]
+type = "int"
+default = 6
+min = 1
+max = 32
+step = 1
+label = "Visible Main Party Statuses"
+
+[settings.range]
+type = "int"
+default = 21
+min = 5
+max = 30
+step = 1
+label = "Range Marker (yalms)"
+
+[settings.pets]
+type = "bool"
+default = true
+label = "Show Observed Pets"
+
+[settings.hide_solo]
+type = "bool"
+default = false
+label = "Hide Solo"
+
+[settings.hide_cutscene]
+type = "bool"
+default = true
+label = "Hide During Events"
+
+[settings.align_bottom]
+type = "bool"
+default = false
+label = "Bottom-align Party Rows"
+
+[settings.single_alliance]
+type = "bool"
+default = false
+label = "Full-width Single Alliance"
+
+[settings.range_numbers]
+type = "bool"
+default = false
+label = "Numeric Range"
+
+[settings.filter_whitelist]
+type = "bool"
+default = false
+label = "Only Prioritised Statuses"

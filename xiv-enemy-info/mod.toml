@@ -1,0 +1,42 @@
+name = "XIV Enemy Info"
+version = "1.0.8"
+description = "FFXIV-style enemy drops and weakness lookup, using data converted from XivUI's zone tables. Two icon rows under the hp bar: elements (weaknesses first) and statuses (weaknesses, then resists and immunities), using XIV icons (drawn at their own 3:4 shape, untinted). Physical entries have no icons. The bag's window keeps only the statuses the enemy is immune to, plus the drops. Click the bag icon (or press Start) beside the target bar."
+authors = ["XIV Style Kit", "maybeLynd (data)"]
+permissions = ["input.capture"]
+
+[settings.on]
+type = "bool"
+default = true
+label = "XIV Enemy Info"
+help = "Shows a bag icon at the right end of the target hp bar when a target has data. Click it, or press Start on a controller, for the drops and the statuses the enemy is immune to."
+
+[settings.show_weak]
+type = "bool"
+default = true
+label = "Show Weakness Icons"
+help = "Shows the two icon rows below the target hp bar, left of the distance text: elements, then statuses."
+
+[settings.weak_size]
+type = "int"
+default = 133
+min = 50
+max = 250
+step = 5
+label = "Weakness Icon Size (%)"
+help = "Size of the weakness icons (and the target bar status icons, which follow them). 133 is the default."
+
+[settings.weak_offset]
+type = "int"
+default = 0
+min = -40
+max = 40
+step = 1
+label = "Weakness Offset (toward distance)"
+help = "Moves the weakness icons along the bar. Positive pulls them toward the distance text (shrinking the gap); negative pushes them away (widening it). Needs the matching target bar, which publishes the distance text's width."
+
+[commands.ei]
+help = "Toggles the loot/weakness panel for the current target. 'reload' reloads the zone data."
+args = "[reload]"
+forms = [
+  { args = "reload", help = "Reads the current zone's data again." },
+]

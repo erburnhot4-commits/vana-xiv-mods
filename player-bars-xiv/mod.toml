@@ -1,0 +1,52 @@
+name = "Player Bars XIV"
+version = "1.2.8"
+description = "FFXIV-style HP, MP and TP bars near the bottom of the screen. Visual fork of Player Bars. Max HP/MP are reconciled against the live HP/MP percent, so a max-changing debuff expiring restores the bar immediately."
+authors = ["XIV Style Kit"]
+permissions = []
+
+[settings.on]
+type = "bool"
+default = false
+label = "Player Bars XIV"
+help = "Shows FFXIV-style HP, MP and TP bars near the bottom of the screen."
+
+[settings.scale]
+type = "int"
+default = 100
+min = 50
+max = 200
+step = 10
+label = "Bar Scale"
+help = "Scales the whole bar group. 100 matches the approved mockup."
+
+[settings.offset_y]
+type = "int"
+default = 0
+min = -400
+max = 400
+step = 10
+label = "Height"
+help = "Moves the bars up (negative) or down from their place over the hotbars' area."
+
+[settings.offset_x]
+type = "int"
+default = 0
+min = -800
+max = 800
+step = 10
+label = "Horizontal Offset"
+
+[settings.compact]
+type = "bool"
+default = false
+label = "Compact Artwork"
+
+[settings.avoid_cast]
+type = "bool"
+default = true
+label = "Avoid Cast/Attack Gauge Space"
+help = "Uses the cast mod's actual reserved layout when available; no guessed behind-window geometry."
+
+[commands.xpb]
+help = "Player vitals display, safe sample mode and native details."
+args = "[on|off|preview|details|status]"

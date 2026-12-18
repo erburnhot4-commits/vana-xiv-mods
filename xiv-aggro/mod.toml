@@ -1,0 +1,56 @@
+name = "XIV Aggro List"
+version = "1.2.11"
+description = "Real XivUI enemy rows from recent hostile actions. Red orb = its last action hit you; yellow = it hit anyone else (including outsiders). A monster acting only on itself (a self-buff or self-heal) is not hostile and is ignored. Orbs show recent recipients, not exact threat/current target."
+authors = ["XIV Style Kit"]
+permissions = ["actions"]
+
+[settings.on]
+type = "bool"
+default = true
+label = "XIV Aggro List"
+help = "Shows recent hostile-action recipients. HP % is real; exact threat and current enemy target are unknown."
+
+[settings.max_rows]
+type = "int"
+default = 8
+min = 1
+max = 10
+step = 1
+label = "Max Rows"
+
+[settings.offset_x]
+type = "int"
+default = -210
+min = -900
+max = 900
+step = 10
+label = "X Offset"
+help = "Negative counts from the right edge of the screen."
+
+[settings.offset_y]
+type = "int"
+default = 180
+min = 0
+max = 1200
+step = 10
+label = "Y Offset"
+
+[settings.scale]
+type = "int"
+default = 100
+min = 50
+max = 200
+step = 10
+label = "Aggro Scale"
+
+[settings.range]
+type = "int"
+default = 50
+min = 5
+max = 100
+step = 5
+label = "Maximum Range (yalms)"
+
+[commands.xa]
+help = "Recent hostile recipients, native controller-targeting details or safe sample mode. Not exact threat."
+args = "[on|off|preview|details]"

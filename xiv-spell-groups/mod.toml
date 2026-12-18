@@ -1,0 +1,107 @@
+name = "Spell Groups"
+version = "0.4.3"
+description = "Type a group command (//bar <t>, //debuffs <t>, //buffs <me>) to pick a spell from a list; it is used on the target you typed. Prune turns entries you do not want off; //custom1-3 hold every skill so you can prune them to your own lists."
+authors = ["xiv"]
+entry = "main.lua"
+permissions = ["actions"]
+
+[settings.no_target]
+type = "enum"
+options = ["Cursor / me (default)", "Client's usual target"]
+values = ["default", "client"]
+default = "default"
+label = "No Target Typed"
+help = "When you type //bar alone: self spells go on you and others open the target cursor (<st>), or leave it to the client's usual target."
+scope = "character"
+
+[commands.tele]
+help = "Pick a Teleport entry from a list; it goes on the target you type."
+args = "[target]"
+
+[commands.summon]
+help = "Pick a Summon entry from a list; it goes on the target you type."
+args = "[target]"
+
+[commands.roll]
+help = "Pick a Phantom Roll entry from a list; it goes on the target you type."
+args = "[target]"
+
+[commands.rune]
+help = "Pick a Rune entry from a list; it goes on the target you type."
+args = "[target]"
+
+[commands.bar]
+help = "Pick a Bar entry from a list; it goes on the target you type."
+args = "[target]"
+
+[commands.barra]
+help = "Pick a Bar -ra entry from a list; it goes on the target you type."
+args = "[target]"
+
+[commands.barstatus]
+help = "Pick a Bar Status entry from a list; it goes on the target you type."
+args = "[target]"
+
+[commands.gain]
+help = "Pick a Gain entry from a list; it goes on the target you type."
+args = "[target]"
+
+[commands.boost]
+help = "Pick a Boost entry from a list; it goes on the target you type."
+args = "[target]"
+
+[commands.carol]
+help = "Pick a Carol entry from a list; it goes on the target you type."
+args = "[target]"
+
+[commands.etude]
+help = "Pick a Etude entry from a list; it goes on the target you type."
+args = "[target]"
+
+[commands.mazurka]
+help = "Pick a Mazurka entry from a list; it goes on the target you type."
+args = "[target]"
+
+[commands.ninbuff]
+help = "Pick a Ninjutsu entry from a list; it goes on the target you type."
+args = "[target]"
+
+[commands.indi]
+help = "Pick a Indi entry from a list; it goes on the target you type."
+args = "[target]"
+
+[commands.en]
+help = "Pick a Enspell entry from a list; it goes on the target you type."
+args = "[target]"
+
+[commands.trust]
+help = "Pick a Trust entry from a list; it goes on the target you type."
+args = "[target]"
+
+[commands.spikes]
+help = "Pick a Spikes entry from a list; it goes on the target you type."
+args = "[target]"
+
+[commands.storm]
+help = "Pick a Storm entry from a list; it goes on the target you type."
+args = "[target]"
+
+[commands.debuffs]
+help = "Pick a Debuffs entry from a list; it goes on the target you type."
+args = "[target]"
+
+[commands.buffs]
+help = "Pick a Buff entry from a list; it goes on the target you type."
+args = "[target]"
+
+[commands.custom1]
+help = "Pick from every skill you can use; prune the list down to the ones you want."
+args = "[target]"
+
+[commands.custom2]
+help = "Pick from every skill you can use; its pruned list is kept apart from the other customs."
+args = "[target]"
+
+[commands.custom3]
+help = "Pick from every skill you can use; its pruned list is kept apart from the other customs."
+args = "[target]"

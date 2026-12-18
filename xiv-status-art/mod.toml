@@ -1,0 +1,17 @@
+name = "XIV Status Art"
+version = "0.1.0"
+description = "Swaps the modern UI's own status sprites for the XIV set, so every native window (Timers, RDM Buffs, party, target) draws our icons. Fit keeps the art's 3:4 shape; Fill stretches it to the square cell like the native icons."
+permissions = ["ui.native"]
+
+[settings.on]
+type = "bool"
+default = true
+label = "XIV Status Art"
+help = "Use the XIV status icons in the modern UI's own windows. Unloading restores the pack's art."
+
+[settings.fit]
+type = "enum"
+options = ["Fit", "Fill"]
+default = "Fit"
+label = "Icon fit"
+help = "Fit: the art keeps its 3:4 shape (narrower inside the square cell). Fill: it stretches to fill the cell, matching the native icon size."

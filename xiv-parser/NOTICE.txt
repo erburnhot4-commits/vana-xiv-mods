@@ -1,0 +1,27 @@
+# Attribution / observation limits
+
+Parser presentation and 23 artwork files reference XivUI by maybeLynd, pinned to
+`5f80b343f8e531d20980653ecd5ac732fca70bd2`; original reference DPS is based on
+Scoreboard by Suji. This parser's bounded native-result model is a new adaptation,
+not a Windower packet parser transplanted into the client.
+
+`src/messages.lua` is generated from pinned Windower Resources message semantics.
+The exact revision, original source hash, classification review and asset hashes
+are recorded in M7's `REFERENCE-MANIFEST.json` and `research/`. The Resources
+copyright/permission notice is retained in `LICENSE-WINDOWER-RESOURCES`.
+English templates are interpreted only when building the static mapping, not by
+searching/parsing the user's live chat. No arbitrary values become HP damage.
+
+Counter/spike orientation follows the native client's reverse reaction relation
+(`client/combat.rs::damage_number`) and message-specific counter/spike semantics.
+Main, proc and react slots are independent actual results. SC/MB are subsets,
+never added a second time. Healing SCs don't count as enemy damage; HP drains
+don't fabricate a corresponding heal. Shared HP/MP restoration numbers are not
+apportioned. Unclassified/non-HP slots can be ignored conservatively.
+
+This is a local observed-action parser, not a complete combat log: missing/range-
+limited observations, standalone DoT packets and unknown pet ownership can leave
+gaps. Reported restoration is not effective healing; overheal is not measured.
+No unique action sequence is exposed by the documented Lua Action API, so this
+mod consumes one action event per callback and does not fingerprint-drop two
+legitimate identical hits. It does not also consume battle_message/chat events.

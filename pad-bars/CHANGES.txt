@@ -1,0 +1,173 @@
+Pad Mode Expanded 2.0.1+icons.4.shadow.3
+- Black shadow, darker: its picture was mid-grey (62,64,74) at the same 48% peak as the blue, so over a dark
+  background it LIFTED the scenery instead of shading it — it read as a grey veil, not a shadow. The black
+  art is now pure black (0,0,0) at every radius with a lower peak, 38% instead of 48%.
+- Measured at the centre, flattened over a background: the old art gave 151/133/107/86/65/50 for backgrounds
+  235/200/150/110/70/40; the new one gives 147/125/94/69/44/25. It is darker than before at every
+  background, and it now darkens instead of lightening the darker ones (over a 40 background: 50 before,
+  i.e. +10 lighter than the scenery; 25 now).
+- Shape, feathering, padding, geometry and every other part of the glow are unchanged, and the blue art is
+  byte-identical to the approved one. No Lua change was needed (the opacity is baked into the PNG); the idle
+  pair's dimming still applies on top.
+
+Pad Mode Expanded 2.0.1+icons.4.shadow.2
+- Skill Name Shadow: the glow was a blurred rounded rectangle with a flat, mostly opaque core (flat top and
+  bottom edges, up to 80% alpha, and an aura still at ~20% where the picture ended, so the image's edge read
+  as a cut). It is now a horizontally elongated, soft elliptical capsule: one smooth elliptical alpha bump
+  with compact support — 48% at the centre, 37% at r 0.30, 19% at r 0.55, 3% at r 0.80, and exactly 0 from
+  r 1.0 outwards — so there is no edge, corner or flat side anywhere and no uniformly filled area.
+- Each PNG (img/ui/name_glow_blue.png, name_glow_black.png) is 1000x200 and the visible ellipse spans 70% of
+  it, leaving a fully transparent margin all round: the fade ends inside the picture, so the drawn box's
+  edge is padding, never a crop. Alpha is 0 on every border pixel.
+- init.lua divides the drawn box by SHADOW_FILL (0.70), so the visible glow is still 2.4x the name's width
+  and 1.9x its line height (3.6x the line height at least, for short names), centred exactly on the drawn
+  text both ways. The band reserved under the bars uses the padded height, so nothing is clipped at the
+  screen's bottom edge.
+- Colours, text styling, font, positions, layout and every other element are unchanged.
+
+Pad Mode Expanded 2.0.1+icons.4.shadow.1
+- Skill Name Shadow (mod settings): a soft glow pill behind the names shown under the bars' slots while
+  a bar is held. Blue shadow = an electric-blue neon glow; Black shadow = the same shape as a dark halo;
+  Off = none. The names keep their thin dark outline in every mode.
+- The glow is a separate, heavily feathered PNG (img/ui/name_glow_blue.png, name_glow_black.png) drawn
+  behind the text, not a text shadow: a wide, horizontally stretched, semi-transparent pill with rounded
+  ends, a bright centre fading to darker ends, and a soft outer aura. Its width is fitted to the drawn
+  name's real width (hud.bounds, one frame after the bars rebuild) and its height to the name's line
+  height; a very short name still gets a minimum-width glow.
+- Layout reserves the band the glow reaches below the bottom slot's name, so the pill is never cut off
+  at the screen's bottom edge. The glow is drawn at layer 3 under the name text (layer 4), and dims
+  with the rest of a bar that is not the held one.
+- No action art, map entries or picker behaviour changed (1,444 PNGs + 2 glow PNGs, 2,659 map entries).
+
+Pad Mode Expanded 2.0.1+icons.4
+- 24 skill pictures in src/icon_map.lua were changed to icons that no matched skill used before (proposal review of
+  the v5 skill match): Retrace, Sneak, Sepulcher, Dokumori: Ichi, Goblin Rush, Dimensional Death, Recall-Jugner /
+  -Meriph / -Pashh (gathering Truth of Forests / Mountains / Oceans), Sneak Attack, Scavenge, Bounty Shot,
+  Soothing Current, Drain Samba II, Last Resort, Avenger's Roll, Yaegasumi, Shellra III, Naturalist's Roll,
+  Dragon Breaker, Grand Pas, Feather Storm, Embalming Earth, Flee.
+- Not changed: Choral Roll, Whirl of Rage, Perfect Defense (kept on their old pictures).
+- New "Art only" entry ja|xiv 003111 so the AST icon it used to serve stays pickable. No PNGs added or removed
+  (1,444 files, 2,659 map entries).
+
+Pad Mode Expanded 2.0.1+icons.3
+- All 1,444 art PNGs under img/actions were cropped square with transparent rounded corners (radius 16% of the
+  side) again, so every icon, including the newly added ones, fits the rounded slots.
+
+Pad Mode Expanded 2.0.1+icons.2
+- The icon picker can now offer every action icon the v5 skill-match package knows, not
+  just the ones the match chose: src/icon_map.lua carries 2658 entries (1,296 matched skills +
+  an entry for every other XIV action in the package's sources — player actions, Lost/Occult
+  and legacy — plus a fallback for any pack art left over). Those extra keys have no XI
+  action of that name in the player's list, so the picker shows them under "Art only".
+- Art: the whole XivUI pack (998 files) plus 445 native XIV icons downloaded from XIVAPI
+  (40x40 PNG) under img/actions/native/. Every file the map names is shipped; art the map
+  no longer names was dropped (0 files).
+
+Pad Mode Expanded 2.0.1+icons.2
+- The icon picker can now offer every action icon the v5 skill-match package knows, not
+  just the ones the match chose: src/icon_map.lua carries 2658 entries (1,296 matched skills +
+  an entry for every other XIV action in the package's sources — player actions, Lost/Occult
+  and legacy — plus a fallback for any pack art left over). Those extra keys have no XI
+  action of that name in the player's list, so the picker shows them under "Art only".
+- Art: the whole XivUI pack (998 files) plus 445 native XIV icons downloaded from XIVAPI
+  (40x40 PNG) under img/actions/native/. Every file the map names is shipped; art the map
+  no longer names was dropped (0 files).
+
+Pad Mode Expanded 2.0.1+icons.1
+- Skill icons come from the v5 XI to XIV skill match (xi-xiv-skill-match-v5):
+  src/icon_map.lua has 1,296 skills (833 spells + 463 job abilities) instead of 430, each
+  pointing at the matched XIV action art. 432 art files were added for matches the mod did
+  not ship, and 113 icons the match takes from the game itself (no XivUI art) were fetched
+  from XIVAPI as 40x40 PNGs under img/actions/native/ (11 of them had been missing).
+  The 13 keys the match does not cover (input|, choice|, ws|) and the 19 pet/generic commands
+  the match excludes (maneuvers, deploy, retreat, the breaths...) keep their old art.
+
+Pad Mode Expanded 2.0.1
+- Bars and picker: the FFXIV art is inset about 6% of the slot on each side (at least 2 px), so a thin ring of the
+  slot's own background shows between the art and the frame, also when idle. ART_INSET at the top of init.lua
+  changes it (0 = no ring).
+
+Pad Mode Expanded 2.0.0+art-sets.1.focus.2.mounts.1.modcmds.3.names.1.picker.5
+- FFXIV art now has real rounded corners: every PNG under img/actions is cropped square and its corners made
+  transparent (radius 16% of the side). The art is drawn at the full slot size with no inset, so there is no gap
+  between art and frame. The slot, its frame and the recast shade use the same 16% radius, so they match the art
+  at any Slot Size. The picker's XIV boxes do the same.
+- Icon picker mouse: the picker now also tests clicks itself (input.on_mouse) in case the HUD does not deliver
+  them: buttons, rows, tabs, Show / Category, Prev / Next, Automatic, Cancel; right click on the panel cancels;
+  the mouse wheel turns the page. A click the HUD already handled is not handled twice.
+- Icon picker pad: D-pad up from the first row now reaches the Show / Category row, and up again the Type tabs.
+  Left/right move along a row, A uses the highlighted button, down goes back to the list; down from the last
+  row reaches Prev / Next / Automatic / Cancel. X, Y, LB/RB and LT/RT still work as before.
+
+Pad Mode Expanded 2.0.0+art-sets.1.focus.2.mounts.1.modcmds.3.names.1.picker.4
+- //padbars now closes the game's settings screen first (the game gives mods no close call, so it presses
+  Escape, only while that window is listed as open, up to six times), then opens or closes the editor as before.
+- //padbars windows prints the names of the game windows that are open, to find a window's name.
+
+Pad Mode Expanded 2.0.0+art-sets.1.focus.2.mounts.1.modcmds.3.names.1.picker.3
+- Icon picker: a held D-pad direction (or LT/RT) now repeats: after 0.4 s it steps every 0.09 s until released.
+- Bars: action names are a little bigger and sit a little lower under the icon window.
+- Bars: FFXIV art is drawn inside the slot's frame again, inset just enough for the slot's rounded corners
+  (an image cannot be rounded); the frame is drawn over the art. The picker's XIV boxes do the same.
+
+Pad Mode Expanded 2.0.0+art-sets.1.focus.2.mounts.1.modcmds.3.names.1.picker.2
+- Icon picker: now drawn in the bars' style (same slot boxes, frames, colours and outlined text). XIV art fills
+  its whole box; the native XI icon is centred in its box.
+- Icon picker input: the controller works while it is open. D-pad up/down move (over page edges too), left/right
+  choose XI or XIV on a row that has both, A uses it, B cancels, LB/RB change the type, LT/RT turn the page, X
+  changes Show, Y changes the category. The bars ignore the pad meanwhile. Mouse clicks still work, and
+  //padbars closes the picker and opens the editor.
+- Bars: the button label (A, B, Up...) is no longer drawn in the slot. The action name is drawn below the icon
+  window (shown while a bar is held, as before) and the bars lift a little to make room for it.
+- Bars: XIV art now fills the whole icon window, and native icons are centred in it both ways.
+
+Pad Mode Expanded 2.0.0+art-sets.1.focus.2.mounts.1.modcmds.3.names.1.picker.1
+- The Icon picker is now drawn on the HUD, so every action shows its native XI icon and its FFXIV art side by
+  side. A dashed box means that kind of picture does not exist for the action. Type tabs; Show: All / Has XIV
+  art / XI only; a Category button (click = next, right click = previous); Prev / Next (right click = five
+  pages). Art that has no action of that name in your list is under the category "Art only".
+- An action with both pictures shows "Use XI icon" / "Use XIV art" on its row when you click it; an action with
+  one picture is picked straight away. Automatic clears the pick; Cancel or a right click on the panel leaves it.
+- The pick is an explicit choice per slot (pbe_icon.art = "xi" or "xiv"): the same spell can be XI on one button
+  and XIV on another. An XIV pick shows its art even on a slot whose HUD icon is "Native XI", and an XI pick
+  shows the native icon even where art is mapped. "Macro label" still shows the label. Picks saved by older
+  versions (no art field) behave exactly as before. An art-only pick is stored as {name, action_key, art="xiv"}.
+- The editor closes while the picker is open (windows draw over the HUD) and comes back with what you had typed.
+  Nothing is saved until you press Save.
+- The bars no longer call hud.clear(); they remove only their own elements, so the picker is not wiped when a
+  bar redraws.
+
+Pad Mode Expanded 2.0.0+art-sets.1.focus.2.mounts.1.modcmds.3.names.1
+- While a bar is held (L1, R1, L2, R2, L1+R1, L2+R2) every slot that shows an icon now shows the
+  action's name under it. Both bars of a pair show theirs; at rest, and for the mixed shoulder+trigger
+  chord (not one of the bars), no name is drawn. Slots that show their label as the picture are
+  unchanged, and the name is dimmed with the rest of a bar that is not the held one.
+
+Pad Mode Expanded 2.0.0+art-sets.1.focus.2.mounts.1.modcmds.3
+- The Build a slot macro window is no longer modal, so it can be dragged where you want it (modern UI;
+  the client keeps its place). It still takes the keys when it opens.
+Pad Mode Expanded 2.0.0+art-sets.1.focus.2.mounts.1.modcmds.2
+- The macro builder's Command type now has a Mods category: every command the mods declare, with what
+  it does. The kit's own mods are listed even before they are installed; the mods running right now
+  add theirs on top (mods.installed), so a newly installed mod's commands appear by themselves.
+- Game commands keep their own Commands category. A mod command is added to a macro exactly as typed
+  (//bar, //xtb details, ...) and offers no target prompt.
+- The command list's name column has a fixed width, so a long "What it does" no longer squeezes the
+  command names down to a couple of letters.
+- The builder's waits are 1s / 2s / 3s / CT. CT waits for the cast of the action just added to end
+  (the runner polls game.cast(), up to 30 s; an instant action is not held up for more than a second).
+
+Pad Mode Expanded 2.0.0+art-sets.1.focus.2.mounts.1
+- The macro builder offers a Mount type: every mount you hold (the key items 3072 + the mount list's
+  index), built as /mount "<name>".
+- Every mount slot shows the mount icon (img/actions/mount.png, the game's own mount-menu glyph).
+
+Pad Mode Expanded 2.0.0+art-sets.1
+Ported from Pad Bars Expanded 3.0.0:
+- FFXIV-style action art (slots and frames keep the builder.1 look), mapped action art, a picture picker per slot (Icon button),
+  and a per-slot HUD icon choice: XIV (native fallback) / Native XI / Macro label.
+- Saved sets and generation (Sets button): save, preview-restore and delete a job's 48-slot snapshots, and
+  fill empty slots (or refresh never-edited generated slots) from spells, abilities, pet abilities, weapon
+  skills or items. Every change is previewed and confirmed first; manual slots are never overwritten.
+Storage: slot fields icon_style, pbe_icon and pbe_generated and the account key pbe_snapshots use the same
+names as Pad Bars Expanded. L2/R2 keep the stock storage keys "lt" and "rt".

@@ -1,0 +1,105 @@
+name = "XIV Observed DPS / HPS Parser"
+version = "1.1.10"
+description = "Observed native action results, reported HP restoration, qualified SC/MB attribution and event-time pet ownership; not effective healing or a complete combat log."
+authors = ["XIV Style Kit", "maybeLynd (XivUI parser artwork/reference)"]
+permissions = []
+
+[settings.on]
+type = "bool"
+default = false
+label = "XIV Observed Parser HUD"
+help = "Visual toggle only; use //xdp pause to pause collection."
+
+[settings.max_rows]
+type = "int"
+default = 8
+min = 1
+max = 18
+step = 1
+label = "HUD Row Limit"
+
+[settings.scale]
+type = "int"
+default = 100
+min = 50
+max = 200
+step = 10
+label = "Parser Scale"
+
+[settings.offset_x]
+type = "int"
+default = 600
+min = 0
+max = 2400
+step = 10
+label = "Horizontal Offset"
+
+[settings.offset_y]
+type = "int"
+default = 200
+min = 0
+max = 1600
+step = 10
+label = "Vertical Offset"
+
+[settings.idle]
+type = "int"
+default = 15
+min = 5
+max = 120
+step = 5
+label = "End After Idle Seconds"
+
+[settings.autoreset]
+type = "bool"
+default = true
+label = "Reset On Next Encounter"
+help = "Ended totals remain until new hostile activity. Off accumulates active intervals; does not count idle gaps."
+
+[settings.combine_pets]
+type = "bool"
+default = true
+label = "Combine Known Pets With Owners"
+
+[settings.separate_sc]
+type = "bool"
+default = false
+label = "Separate Skillchain Display Row"
+help = "Redistributes observed SC damage; never duplicates it."
+
+[settings.separate_mb]
+type = "bool"
+default = false
+label = "Separate Magic Burst Display Row"
+help = "Explicit MB message damage only; no timing/element inference."
+
+[settings.healing]
+type = "bool"
+default = true
+label = "Track Reported HP Restoration"
+
+[settings.hps]
+type = "bool"
+default = false
+label = "Sort By Reported HPS"
+
+[settings.self_only]
+type = "bool"
+default = false
+label = "Show Only Self And Known Pets"
+
+[settings.target_only]
+type = "bool"
+default = false
+label = "Collect Only Current Enemy Target"
+help = "Collection filter, not retroactive. No target means no enemy results."
+
+[commands.xdp]
+help = "Observed parser visibility, safe preview, native details/reset/roles and explicit collection pause."
+args = "[on|off|preview|details|pause]"
+
+[settings.history]
+type = "bool"
+default = false
+label = "Record Action History"
+help = "Opt-in bounded action/result history. Off avoids extra combat aggregation; enable before the encounter. Reset clears history."

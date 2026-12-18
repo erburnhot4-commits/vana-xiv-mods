@@ -1,0 +1,68 @@
+name = "XIV XP / Limit / Capacity Bar"
+version = "1.1.9"
+description = "Thin real points strip and native details; counting adapted from XP Tracker, safe level/data-based display modes, no fabricated rested bonus."
+authors = ["XIV Style Kit", "maybeLynd (XivUI reference art)"]
+permissions = ["ui.native"]
+
+[settings.on]
+type = "bool"
+default = true
+label = "XIV Points Strip"
+
+[settings.mode]
+type = "int"
+default = 1
+min = 1
+max = 4
+step = 1
+label = "Display Mode: 1 Auto, 2 EXP, 3 Limit, 4 Capacity"
+help = "Display only. Auto uses level/available data; the game's allocation switch is not exposed."
+
+[settings.scale]
+type = "int"
+default = 100
+min = 50
+max = 200
+step = 10
+label = "XP Strip Scale"
+
+[settings.offset_x]
+type = "int"
+default = 0
+min = -800
+max = 800
+step = 10
+label = "Horizontal Offset"
+
+[settings.offset_y]
+type = "int"
+default = 6
+min = 0
+max = 800
+step = 1
+label = "Vertical Offset From Top"
+
+[settings.dark_thin]
+type = "bool"
+default = true
+label = "Thin Dark/Glow Artwork"
+
+[settings.stats_text]
+type = "bool"
+default = false
+label = "Observed Rate / Estimated Time Text"
+
+[settings.attach_vitals]
+type = "bool"
+default = false
+label = "Attach To Player Bars"
+
+[settings.attach_below]
+type = "bool"
+default = true
+label = "Attach Below Player Bars (off = above)"
+help = "Only used when attached."
+
+[commands.xxp]
+help = "Real points strip, clearly labelled samples, native job/time/point details and confirmed volatile-rate reset."
+args = "[on|off|preview|details|status]"

@@ -1,0 +1,62 @@
+name = "XIV Cast Bar"
+version = "1.2.8"
+description = "FFXIV-style cast bar using XivUI's real art and the client's live game.cast() state, updated every frame so the fill is smooth. //xcb toggles it."
+authors = ["XIV Style Kit"]
+permissions = ["ui.native"]
+
+[settings.on]
+type = "bool"
+default = true
+label = "XIV Cast Bar"
+help = "Shows your casting progress as a gold-rimmed bar."
+
+[settings.width]
+type = "int"
+default = 180
+min = 100
+max = 500
+step = 10
+label = "Width"
+help = "Width of the cast track in UI units. 180 matches the approved mockup."
+
+[settings.offset_y]
+type = "int"
+default = 0
+min = -400
+max = 400
+step = 4
+label = "Vertical offset"
+help = "Moves the bar up or down from its default position."
+
+[commands.xcb]
+help = "Turns the XIV cast bar on or off."
+args = "[on|off|preview|reset|status]"
+
+[settings.cast]
+type = "bool"
+default = true
+label = "Show Casting"
+
+[settings.swing]
+type = "bool"
+default = true
+label = "Show Estimated Melee Timing"
+
+[settings.ranged]
+type = "bool"
+default = true
+label = "Show Estimated Ranged Timing"
+
+[settings.swing_text]
+type = "bool"
+default = false
+label = "Show Interval/Hit Labels"
+
+[settings.offset_x]
+type = "int"
+default = 0
+min = -1200
+max = 1200
+step = 4
+label = "Horizontal HUD offset"
+help = "Native gauge origin, no window stacking workaround."

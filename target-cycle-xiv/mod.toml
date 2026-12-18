@@ -1,0 +1,23 @@
+name = "Target Cycle XIV"
+version = "0.1.0"
+description = "Left/right cycles only enemies while engaged or recently attacked, with self fallback and wrap. Up/down keeps the game's native player/party/alliance/trust cycle."
+authors = ["XIV Style Kit"]
+permissions = ["actions", "input.capture"]
+
+[settings.aggro_window]
+type = "int"
+default = 8
+min = 1
+max = 30
+step = 1
+label = "Aggro window (seconds)"
+help = "How long one completed hostile action against you keeps left/right enemy filtering active."
+
+[settings.filter_prompts]
+type = "bool"
+default = false
+label = "Filter target prompts"
+help = "Off keeps spell and ability target prompts native. On is experimental: a prompt can restrict which target kinds it accepts."
+
+[commands.tcx]
+help = "Target Cycle XIV state: active/native, engaged, recent hostile actors, prompt filtering."

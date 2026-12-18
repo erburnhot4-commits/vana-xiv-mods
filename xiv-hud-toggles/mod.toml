@@ -1,0 +1,78 @@
+name = "XIV HUD Toggles"
+version = "0.1.8"
+description = "Switches for built-in HUD pieces the mod API exposes: the compass and location panel, the clock line, and the connection indicator; a cap (4-24) on the chat log's maximum lines; and a controller button (Back by default) that hides and shows the chat. Wide Scan is not a hideable piece or panel, so it is not offered: the client only draws it alongside a mod's minimap edge panel, so turning the Minimap mod off removes it (modern UI). //xht reports the state."
+authors = ["XIV Style Kit"]
+permissions = ["ui.native", "input.capture"]
+
+[settings.on]
+type = "bool"
+default = true
+label = "XIV HUD Toggles"
+help = "Off shows every piece again, gives the chat's line limit back and stops the chat key."
+
+[settings.compass]
+type = "bool"
+default = true
+label = "Show Compass"
+help = "The classic compass window and, on the modern UI, its location panel (the client treats them as one). Off hides them."
+
+[settings.location]
+type = "bool"
+default = true
+label = "Show Location Panel (modern)"
+help = "The modern location panel by name: zone, Vana'diel time, weather and the compass. On the modern UI this is the same panel as Show Compass; on the classic UI it does nothing."
+
+[settings.clock]
+type = "bool"
+default = true
+label = "Show Clock"
+help = "The clock line (the bundled Clock mod's Earth time and moon ride on it, so they go too)."
+
+[settings.network]
+type = "bool"
+default = true
+label = "Show Connection Indicator"
+help = "The connection/network indicator where the client draws it."
+
+[settings.chat_lines]
+type = "int"
+default = 0
+min = 0
+max = 24
+step = 1
+label = "Chat Max Lines (0 = leave; 4-24)"
+help = "0 leaves the game's value alone (the default, so nothing is written). 4-24 sets the classic log window's maximum lines, which is the chat's greatest height; 1-3 act as 4. Only the maximum is owned by this switch: if the cap is below the configured minimum the client lowers that too, and that forced minimum is restored with the maximum, but a minimum you change yourself is left alone. The modern chat window follows its own rule, so this does nothing there. Saved with the character; its values are given back when this is 0, the mod turns off or unloads, or the character logs out, and applied again on the next login."
+
+[settings.chat_lines2]
+type = "int"
+default = 0
+min = 0
+max = 24
+step = 1
+label = "Chat Max Lines (Window 2)"
+help = "The same for the second log window (config 0xb7); 0 leaves it alone."
+
+[settings.chat_key]
+type = "bool"
+default = true
+label = "Chat Key"
+help = "A controller button hides and shows the chat. Off leaves the chat alone and gives the button back to the game."
+
+[settings.chat_button]
+type = "int"
+default = 0
+min = 0
+max = 5
+step = 1
+label = "Chat Toggle Button"
+help = "0 = Back, 1 = Start, 2 = L3, 3 = R3, 4 = LB, 5 = RB. This is the left-side counterpart of the button the Enemy Info / drops panel uses (Start)."
+
+[settings.chat_anywhere]
+type = "bool"
+default = true
+label = "Take Back Even in Menus"
+help = "On: Back always toggles the chat, so it never does the client's own Back action (hide/show the windows). Off: in a menu Back is left to the game, so it hides the windows there. While typing or during an event it is always left to the game."
+
+[commands.xht]
+help = "Reports the XIV HUD Toggles state; 'chat' hides or shows the chat."
+args = "[chat]"

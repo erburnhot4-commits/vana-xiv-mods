@@ -1,0 +1,26 @@
+# Native helper reuse
+
+`sc.lua` and `data/skillchains.txt` are unchanged copies of Vana Client v1.0.14's
+bundled Skillchain Helper. `tracker.lua` is adapted from that same source.
+Source tag commit: `36a935ec1c44a0527469d1f9e5e8f0b5bc60239b`.
+
+Native source paths: `crates/vana-client/assets/mods/skillchain/`. Rules and
+generated data originate from LandSandBoat as documented in `sc.lua`.
+The original Vana Client MIT copyright/permission notice is retained in LICENSE.
+Original source hashes are in M6's `NATIVE-SOURCE-MANIFEST.json`.
+
+Tracker changes: missing-player/input guards, one transition per target/action,
+skillchain-message qualification before proc-kind decoding, exact expiry and
+dead/hidden/untargetable pruning, and expired-link reset. The visual wrapper
+also now requires the message-specific chain property and proc-kind property to
+agree. The native test's kind 6/message 288 pair is contradictory (Fusion/Light);
+the valid Fusion fixture uses kind 6/message 293. Cosmic/Universal chains lack
+separate regular-table rules and are not silently mapped to a different chain.
+uses documented game APIs and existing native windows/HUD APIs. It does not
+read another mod's storage or depend on a loaded hotbar/helper.
+
+Known boundaries: party/trust/pet skills drive the observer. Bundled LSB skill
+properties and 3s/10s/link timing are estimates for the connected server, not
+authoritative retail timers. Magic-burst time is a separately labelled estimate
+from an observed qualified skillchain proc. Conditional candidates do not prove
+equipped Blue Magic, enabling buffs, partner TP or ability readiness.

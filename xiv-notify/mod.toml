@@ -1,0 +1,74 @@
+name = "XIV Notify"
+version = "1.2.8"
+description = "Bounded rising inventory-increase notifications with stack/move reconciliation and explicit non-loot attribution. Existing APIs only."
+authors = ["XIV Style Kit"]
+permissions = ["actions"]
+
+[settings.on]
+type = "bool"
+default = true
+label = "XIV Notify"
+help = "Shows a short fading toast when you loot an item."
+
+[settings.seconds]
+type = "int"
+default = 3
+min = 1
+max = 10
+step = 1
+label = "Toast Seconds"
+
+[settings.scale]
+type = "int"
+default = 100
+min = 50
+max = 200
+step = 10
+label = "Notification Scale"
+
+[settings.offset_x]
+type = "int"
+default = 0
+min = -600
+max = 600
+step = 10
+label = "Notification Horizontal Offset"
+
+[settings.offset_y]
+type = "int"
+default = 0
+min = -300
+max = 600
+step = 10
+label = "Notification Vertical Offset"
+
+[settings.party_notices]
+type = "bool"
+default = false
+label = "Observed Party Join/Leave Notices"
+
+[settings.invite_reminders]
+type = "bool"
+default = true
+label = "Recent Invite Reminder"
+help = "Observed party/alliance invites. Actual pending state and responses stay in the native Party menu. Opening that menu from the reminder needs actions; no auto-accept."
+
+[settings.request_offset_x]
+type = "int"
+default = 0
+min = -800
+max = 800
+step = 10
+label = "Invite Reminder Horizontal Offset"
+
+[settings.request_offset_y]
+type = "int"
+default = 0
+min = -500
+max = 500
+step = 10
+label = "Invite Reminder Vertical Offset"
+
+[commands.xn]
+help = "Inventory-increase notifications, display toggle, status and clearly labelled sample mode. No automatic actions."
+args = "[on|off|preview|requests|status]"

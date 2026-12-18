@@ -1,0 +1,12 @@
+# Artwork provenance
+
+The mapped action images in img/ were copied from the
+Pad Bars Expanded 3.0.0 package, where they came from the project's pinned XivUI reference
+inventory, revision `5f80b343f8e531d20980653ecd5ac732fca70bd2` (0.2.2). Exact asset spelling was
+resolved through the researched action map (src/icon_map.lua); actions with no mapping use the
+native XI icon. Copyright in game artwork remains with its respective owners; no new ownership
+or licence of those images is asserted here.
+
+Only the images this mod draws are included: every image that
+src/icon_map.lua points at (slots and frames are drawn as in builder.1, without images). Pad Bars Expanded's radial cooldown masks, slot and frame tiles and press outline are not
+used by Pad Mode 2.0 (it draws its own draining recast shade) and are left out.

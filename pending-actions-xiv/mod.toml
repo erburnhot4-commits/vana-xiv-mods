@@ -1,0 +1,11 @@
+name = "XIV Pending Actions"
+version = "0.1.0"
+description = "The modern UI's pending-action chip (the spell, weapon skill, ability or item asked for while the server has not answered, the server's refusal, or that no answer came), redrawn in the FFXIV-style HUD look of the other XIV mods: a dark panel with a gold edge, a state dot, the action and its target, and the refusal under it."
+authors = ["XIV Style Kit"]
+permissions = ["packets.read"]
+
+[settings.on]
+type = "bool"
+default = true
+label = "XIV Pending Actions"
+help = "Over the cast bar (modern UI): what you asked for while the server has not answered, the server's refusal, or that no answer came, in the mods' panel look."
